@@ -7,6 +7,7 @@ import OpenHD 1.0
 
 BaseWidget {
     id: linkOverviewWidget
+    signal dashboardRequested()
     width: 320
     height: 60
 
@@ -458,6 +459,26 @@ BaseWidget {
                 width: parent.width
                 spacing: 2
 
+                Button {
+                    id: openDashboardButton
+                    width: parent.width
+                    height: 34
+                    text: qsTr("OPEN LINK DASHBOARD")
+                    onClicked: linkOverviewWidget.dashboardRequested()
+                    background: Rectangle {
+                        radius: 6
+                        color: parent.down ? "#24527a" : "#173b5d"
+                        border.color: "#398dcc"
+                    }
+                    contentItem: Text {
+                        text: openDashboardButton.text
+                        color: "white"
+                        font.pixelSize: 11
+                        font.bold: true
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                }
                 Item {
                     width: parent.width
                     height: 28

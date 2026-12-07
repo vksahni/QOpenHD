@@ -380,6 +380,7 @@ Item {
         }
         LinkOverviewWidget {
             id: linkOverviewWidget
+            onDashboardRequested: linkDashboard.open()
         }
         LinkOverviewWidgetRight {
             id: linkOverviewWidgetRight
@@ -705,6 +706,13 @@ Item {
 
     DevStreamingInfo{
 
+    }
+
+
+    LinkDashboard {
+        id: linkDashboard
+        anchors.fill: parent
+        z: 100
     }
 }
 
